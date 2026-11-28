@@ -13,6 +13,11 @@ body {
     padding: 40px;
 }
 
+input, select, button {
+    font-family: inherit;
+    font-size: 14px;
+}
+
 h1 {
     font-size: 28px;
     margin-bottom: 8px;
@@ -34,18 +39,28 @@ form {
     border-radius: 16px;
 }
 
+.campo {
+    margin-bottom: 20px;
+}
+
 label {
+    display: block;
     font-size: 14px;
     font-weight: 500;
     margin-bottom: 6px;
 }
 
-input[type="text"] {
+input[type="text"], select {
     width: 100%;
     padding: 12px;
     border: 1px solid #D6D3D1;
     border-radius: 8px;
-    margin-top: 6px;
+    background-color: #FFFFFF;
+}
+
+.checkbox label {
+    display: inline;
+    font-weight: 400;
 }
 
 input[type="checkbox"] {
@@ -58,13 +73,16 @@ a {
     font-weight: 600;
 }
 
+.botoes {
+    margin-top: 32px;
+}
+
 button {
     padding: 12px 24px;
     border-radius: 8px;
     border: none;
     cursor: pointer;
     font-weight: 600;
-    font-size: 14px;
 }
 
 button:first-of-type {
@@ -74,6 +92,6 @@ button:first-of-type {
 }
 
 button:last-of-type {
-    background-color: #F3541C;
+    background-color: #E43A12;
     color: #FFFFFF;
 }
