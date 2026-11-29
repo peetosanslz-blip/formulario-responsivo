@@ -49,3 +49,28 @@ telefone.addEventListener("input", function () {
         validarTelefone();
     }
 });
+
+// Função para validar o e-mail
+function validarEmail() {
+    const valor = email.value.trim();
+
+    const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!formatoEmail.test(valor)) {
+        mostrarErro(email);
+        return false;
+    }
+
+    removerErro(email);
+    return true;
+}
+
+// Valida quando o usuário sai do campo
+email.addEventListener("blur", validarEmail);
+
+// Valida durante a correção do campo
+email.addEventListener("input", function () {
+    if (email.classList.contains("erro")) {
+        validarEmail();
+    }
+});
