@@ -1,5 +1,5 @@
 
- // Selecionando o formulário
+// Selecionando o formulário
 const formulario = document.querySelector("form");
 
 // Selecionando os campos que serão validados
@@ -8,11 +8,18 @@ const email = document.getElementById("email");
 const cpf = document.getElementById("cpf");
 const nascimento = document.getElementById("nascimento");
 
-// Verificando a conexão com o HTML
-console.log("JavaScript carregado com sucesso!");
+// Função para exibir a mensagem de erro
+function mostrarErro(campo) {
+    const mensagem = campo.parentElement.querySelector(".mensagem-erro");
 
-console.log(formulario);
-console.log(telefone);
-console.log(email);
-console.log(cpf);
-console.log(nascimento);
+    campo.classList.add("erro");
+    mensagem.classList.add("visivel");
+}
+
+// Função para remover a mensagem de erro
+function removerErro(campo) {
+    const mensagem = campo.parentElement.querySelector(".mensagem-erro");
+
+    campo.classList.remove("erro");
+    mensagem.classList.remove("visivel");
+}
