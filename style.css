@@ -23,6 +23,7 @@ input, select, button {
     margin: 48px auto;
     border-radius: 16px;
     overflow: hidden;
+    box-shadow: 0 8px 24px #29252414;
 }
 
 .formulario {
@@ -35,6 +36,21 @@ input, select, button {
     background-color: #2135A6;
     width: 420px;
     flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 48px;
+}
+
+.ilustracao {
+    width: 100%;
+    max-width: 360px;
+}
+
+.logos {
+    width: 240px;
 }
 
 h1 {
@@ -75,8 +91,45 @@ input[type="text"], select {
     background-color: #FFFFFF;
 }
 
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper select {
+    appearance: none;
+    cursor: pointer;
+}
+
+.select-wrapper::after {
+    content: "";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid #57534E;
+    border-bottom: 2px solid #57534E;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+}
+
 input::placeholder {
     color: #8F8881;
+}
+
+input.erro, select.erro {
+    border-color: #DC2626;
+}
+
+.mensagem-erro {
+    display: none;
+    color: #DC2626;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.mensagem-erro.visivel {
+    display: block;
 }
 
 .checkbox label {
@@ -118,4 +171,24 @@ button:first-of-type {
 button:last-of-type {
     background-color: #E43A12;
     color: #FFFFFF;
+}
+
+@media (max-width: 768px) {
+    .container {
+        margin: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .painel {
+        display: none;
+    }
+
+    .formulario {
+        padding: 24px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
 }
