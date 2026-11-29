@@ -94,6 +94,21 @@ input::placeholder {
     color: #8F8881;
 }
 
+input.erro, select.erro {
+    border-color: #DC2626;
+}
+
+.mensagem-erro {
+    display: none;
+    color: #DC2626;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.mensagem-erro.visivel {
+    display: block;
+}
+
 .checkbox label {
     display: inline;
     font-weight: 400;
