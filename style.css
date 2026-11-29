@@ -149,3 +149,22 @@ button:last-of-type {
     background-color: #E43A12;
     color: #FFFFFF;
 }
+
+@media (max-width: 768px) {
+    .container {
+        margin: 0;
+        border-radius: 0;
+    }
+
+    .painel {
+        display: none;
+    }
+
+    .formulario {
+        padding: 24px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+}
