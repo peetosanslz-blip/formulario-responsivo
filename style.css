@@ -23,6 +23,7 @@ input, select, button {
     margin: 48px auto;
     border-radius: 16px;
     overflow: hidden;
+    box-shadow: 0 8px 24px #29252414;
 }
 
 .formulario {
@@ -90,6 +91,28 @@ input[type="text"], select {
     background-color: #FFFFFF;
 }
 
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper select {
+    appearance: none;
+    cursor: pointer;
+}
+
+.select-wrapper::after {
+    content: "";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid #57534E;
+    border-bottom: 2px solid #57534E;
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+}
+
 input::placeholder {
     color: #8F8881;
 }
@@ -154,6 +177,7 @@ button:last-of-type {
     .container {
         margin: 0;
         border-radius: 0;
+        box-shadow: none;
     }
 
     .painel {
