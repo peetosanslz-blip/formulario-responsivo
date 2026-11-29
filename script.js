@@ -23,3 +23,29 @@ function removerErro(campo) {
     campo.classList.remove("erro");
     mensagem.classList.remove("visivel");
 }
+
+
+// Função para validar o telefone
+function validarTelefone() {
+    const valor = telefone.value.trim();
+
+    const formatoTelefone = /^\(\d{2}\) \d{5}-\d{4}$/;
+
+    if (!formatoTelefone.test(valor)) {
+        mostrarErro(telefone);
+        return false;
+    }
+
+    removerErro(telefone);
+    return true;
+}
+
+// Valida quando o usuário sai do campo
+telefone.addEventListener("blur", validarTelefone);
+
+// Valida durante a correção do campo
+telefone.addEventListener("input", function () {
+    if (telefone.classList.contains("erro")) {
+        validarTelefone();
+    }
+});
