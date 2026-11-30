@@ -1,14 +1,21 @@
 
-// Selecionando o formulário
+// ========================================
+// 1. SELEÇÃO DOS ELEMENTOS
+// ========================================
+
 const formulario = document.querySelector("form");
 
-// Selecionando os campos que serão validados
 const telefone = document.getElementById("telefone");
 const email = document.getElementById("email");
 const cpf = document.getElementById("cpf");
 const nascimento = document.getElementById("nascimento");
 
-// Função para exibir a mensagem de erro
+
+// ========================================
+// 2. FUNÇÕES AUXILIARES
+// ========================================
+
+// Exibe a mensagem de erro
 function mostrarErro(campo) {
     const mensagem = campo.parentElement.querySelector(".mensagem-erro");
 
@@ -16,7 +23,7 @@ function mostrarErro(campo) {
     mensagem.classList.add("visivel");
 }
 
-// Função para remover a mensagem de erro
+// Remove a mensagem de erro
 function removerErro(campo) {
     const mensagem = campo.parentElement.querySelector(".mensagem-erro");
 
@@ -25,10 +32,13 @@ function removerErro(campo) {
 }
 
 
-// Função para validar o telefone
+// ========================================
+// 3. VALIDAÇÕES DOS CAMPOS
+// ========================================
+
+// Validação de telefone
 function validarTelefone() {
     const valor = telefone.value.trim();
-
     const formatoTelefone = /^\(\d{2}\) \d{5}-\d{4}$/;
 
     if (!formatoTelefone.test(valor)) {
@@ -40,20 +50,10 @@ function validarTelefone() {
     return true;
 }
 
-// Valida quando o usuário sai do campo
-telefone.addEventListener("blur", validarTelefone);
 
-// Valida durante a correção do campo
-telefone.addEventListener("input", function () {
-    if (telefone.classList.contains("erro")) {
-        validarTelefone();
-    }
-});
-
-// Função para validar o e-mail
+// Validação de e-mail
 function validarEmail() {
     const valor = email.value.trim();
-
     const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (!formatoEmail.test(valor)) {
@@ -65,21 +65,13 @@ function validarEmail() {
     return true;
 }
 
-// Valida quando o usuário sai do campo
-email.addEventListener("blur", validarEmail);
-
-// Valida durante a correção do campo
-email.addEventListener("input", function () {
-    if (email.classList.contains("erro")) {
-        validarEmail();
-    }
-});
 
 // Validação de CPF
 function validarCPF() {
     const valor = cpf.value.replace(/\D/g, "");
 
-    // Verifica a quantidade de dígitos e números repetidos
+    // Verifica a quantidade de dígitos
+    // e rejeita números repetidos
     if (valor.length !== 11 || /^(\d)\1{10}$/.test(valor)) {
         mostrarErro(cpf);
         return false;
@@ -109,15 +101,6 @@ function validarCPF() {
     return true;
 }
 
-// Validação ao sair do campo
-cpf.addEventListener("blur", validarCPF);
-
-// Validação durante a correção
-cpf.addEventListener("input", function () {
-    if (cpf.classList.contains("erro")) {
-        validarCPF();
-    }
-});
 
 // Validação de data de nascimento
 function validarNascimento() {
@@ -150,12 +133,73 @@ function validarNascimento() {
     return true;
 }
 
-// Validação ao sair do campo
-nascimento.addEventListener("blur", validarNascimento);
 
-// Validação durante a correção
-nascimento.addEventListener("input", function () {
-    if (nascimento.classList.contains("erro")) {
-        validarNascimento();
-    }
-});
+// ========================================
+// 4. MÁSCARAS DE PREENCHIMENTO
+// ========================================
+
+// Telefone: (00) 00000-0000
+function mascaraTelefone(valor) {
+    valor = valor.replace(/\D/g, "").slice(0, 11);
+
+    valor = valor.replace(/^(\d{2})(\d)/, "($1) $2");
+    valor = valor.replace(/(\d{5})(\d)/, "$1-$2");
+
+    return valor;
+}
+
+
+// CPF: 000.000.000-00
+function mascaraCPF(valor) {
+    valor = valor.replace(/\D/g, "").slice(0, 11);
+
+    valor = valor.replace(/(\d{3})(\d)/, "$1.$2");
+    valor = valor.replace(/(\d{3})(\d)/, "$1.$2");
+    valor = valor.replace(/(\d{3})(\d{1,2})$/, "$1-$2");
+
+    return valor;
+}
+
+
+// Data de nascimento: DD/MM/AAAA
+function mascaraNascimento(valor) {
+    valor = valor.replace(/\D/g, "").slice(0, 8);
+
+    valor = valor.replace(/(\d{2})(\d)/, "$1/$2");
+    valor = valor.replace(/(\d{2})(\d)/, "$1/$2");
+
+    return valor;
+}
+
+
+// ========================================
+// 5. EVENTOS DOS CAMPOS
+// ========================================
+
+// Configura a validação e a máscara de cada campo
+function configurarCampo(campo, validar, mascara = null) {
+
+    // Valida quando o usuário sai do campo
+    campo.addEventListener("blur", validar);
+
+    // Executa durante a digitação
+    campo.addEventListener("input", function () {
+
+        // Aplica a máscara, quando disponível
+        if (mascara) {
+            campo.value = mascara(campo.value);
+        }
+
+        // Verifica se o erro foi corrigido
+        if (campo.classList.contains("erro")) {
+            validar();
+        }
+    });
+}
+
+
+// Configuração individual dos campos
+configurarCampo(telefone, validarTelefone, mascaraTelefone);
+configurarCampo(email, validarEmail);
+configurarCampo(cpf, validarCPF, mascaraCPF);
+configurarCampo(nascimento, validarNascimento, mascaraNascimento);
