@@ -118,3 +118,44 @@ cpf.addEventListener("input", function () {
         validarCPF();
     }
 });
+
+// Validação de data de nascimento
+function validarNascimento() {
+    const valor = nascimento.value.trim();
+    const formatoData = /^\d{2}\/\d{2}\/\d{4}$/;
+
+    if (!formatoData.test(valor)) {
+        mostrarErro(nascimento);
+        return false;
+    }
+
+    const [dia, mes, ano] = valor.split("/").map(Number);
+
+    const data = new Date(ano, mes - 1, dia);
+    const hoje = new Date();
+
+    // Verifica se a data realmente existe
+    const dataValida =
+        data.getDate() === dia &&
+        data.getMonth() === mes - 1 &&
+        data.getFullYear() === ano;
+
+    // Rejeita datas inexistentes ou futuras
+    if (!dataValida || data > hoje) {
+        mostrarErro(nascimento);
+        return false;
+    }
+
+    removerErro(nascimento);
+    return true;
+}
+
+// Validação ao sair do campo
+nascimento.addEventListener("blur", validarNascimento);
+
+// Validação durante a correção
+nascimento.addEventListener("input", function () {
+    if (nascimento.classList.contains("erro")) {
+        validarNascimento();
+    }
+});
