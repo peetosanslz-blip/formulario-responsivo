@@ -74,3 +74,47 @@ email.addEventListener("input", function () {
         validarEmail();
     }
 });
+
+// Validação de CPF
+function validarCPF() {
+    const valor = cpf.value.replace(/\D/g, "");
+
+    // Verifica a quantidade de dígitos e números repetidos
+    if (valor.length !== 11 || /^(\d)\1{10}$/.test(valor)) {
+        mostrarErro(cpf);
+        return false;
+    }
+
+    // Calcula os dois dígitos verificadores
+    for (let i = 9; i < 11; i++) {
+        let soma = 0;
+
+        for (let j = 0; j < i; j++) {
+            soma += Number(valor[j]) * (i + 1 - j);
+        }
+
+        let digito = (soma * 10) % 11;
+
+        if (digito === 10) {
+            digito = 0;
+        }
+
+        if (digito !== Number(valor[i])) {
+            mostrarErro(cpf);
+            return false;
+        }
+    }
+
+    removerErro(cpf);
+    return true;
+}
+
+// Validação ao sair do campo
+cpf.addEventListener("blur", validarCPF);
+
+// Validação durante a correção
+cpf.addEventListener("input", function () {
+    if (cpf.classList.contains("erro")) {
+        validarCPF();
+    }
+});
