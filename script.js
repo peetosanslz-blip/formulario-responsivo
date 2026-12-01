@@ -43,7 +43,7 @@ function removerErro(campo) {
 // Validação de telefone
 function validarTelefone() {
     const valor = telefone.value.trim();
-    const formatoTelefone = /^\(\d{2}\) \d{5}-\d{4}$/;
+    const formatoTelefone = /^\(\d{2}\) \d{4,5}-\d{4}$/;
 
     if (!formatoTelefone.test(valor)) {
         mostrarErro(telefone);
@@ -142,16 +142,26 @@ function validarNascimento() {
 // 4. MÁSCARAS DE PREENCHIMENTO
 // ========================================
 
-// Telefone: (00) 00000-0000
+// Telefone fixo ou celular
 function mascaraTelefone(valor) {
     valor = valor.replace(/\D/g, "").slice(0, 11);
 
-    valor = valor.replace(/^(\d{2})(\d)/, "($1) $2");
-    valor = valor.replace(/(\d{5})(\d)/, "$1-$2");
+    if (valor.length <= 2) {
+        return valor;
+    }
 
-    return valor;
+    const ddd = valor.slice(0, 2);
+    const numero = valor.slice(2);
+
+    if (numero.length <= 4) {
+        return `(${ddd}) ${numero}`;
+    }
+
+    const inicio = numero.slice(0, -4);
+    const final = numero.slice(-4);
+
+    return `(${ddd}) ${inicio}-${final}`;
 }
-
 
 // CPF: 000.000.000-00
 function mascaraCPF(valor) {
