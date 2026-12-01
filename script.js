@@ -20,6 +20,8 @@ function mostrarErro(campo) {
     const mensagem = campo.parentElement.querySelector(".mensagem-erro");
 
     campo.classList.add("erro");
+    campo.setAttribute("aria-invalid", "true");
+
     mensagem.classList.add("visivel");
 }
 
@@ -28,6 +30,8 @@ function removerErro(campo) {
     const mensagem = campo.parentElement.querySelector(".mensagem-erro");
 
     campo.classList.remove("erro");
+    campo.setAttribute("aria-invalid", "false");
+
     mensagem.classList.remove("visivel");
 }
 
