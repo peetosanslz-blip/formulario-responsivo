@@ -25,7 +25,7 @@ Este projeto foi desenvolvido em dupla para o Desafio 2 do Programa Trilhas. O o
 O projeto foi desenvolvido de forma colaborativa, com a seguinte divisão:
 
 - **Ednardo Sousa Cantanhede Filho:** HTML e CSS — estrutura, estilização e responsividade do formulário.
-- **Maria Eduarda Ribeira da Silva:** JavaScript — validações, máscaras de preenchimento e tratamento dos erros.
+- **Maria Eduarda Ribeiro da Silva:** JavaScript — validações, máscaras de preenchimento e tratamento dos erros.
 
 ## Como executar
 
