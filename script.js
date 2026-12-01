@@ -20,6 +20,8 @@ function mostrarErro(campo) {
     const mensagem = campo.parentElement.querySelector(".mensagem-erro");
 
     campo.classList.add("erro");
+    campo.setAttribute("aria-invalid", "true");
+
     mensagem.classList.add("visivel");
 }
 
@@ -28,6 +30,8 @@ function removerErro(campo) {
     const mensagem = campo.parentElement.querySelector(".mensagem-erro");
 
     campo.classList.remove("erro");
+    campo.setAttribute("aria-invalid", "false");
+
     mensagem.classList.remove("visivel");
 }
 
@@ -203,3 +207,41 @@ configurarCampo(telefone, validarTelefone, mascaraTelefone);
 configurarCampo(email, validarEmail);
 configurarCampo(cpf, validarCPF, mascaraCPF);
 configurarCampo(nascimento, validarNascimento, mascaraNascimento);
+
+
+// ========================================
+// 6. VALIDAÇÃO NO ENVIO DO FORMULÁRIO
+// ========================================
+
+formulario.addEventListener("submit", function (evento) {
+
+    // Impede o envio e o recarregamento da página
+    evento.preventDefault();
+
+    // Executa todas as validações
+    const telefoneValido = validarTelefone();
+    const emailValido = validarEmail();
+    const cpfValido = validarCPF();
+    const nascimentoValido = validarNascimento();
+
+    // Verifica se todos os campos estão válidos
+    const formularioValido =
+        telefoneValido &&
+        emailValido &&
+        cpfValido &&
+        nascimentoValido;
+
+    if (!formularioValido) {
+
+        // Direciona o usuário ao primeiro campo inválido
+        const primeiroErro = formulario.querySelector(".erro");
+
+        if (primeiroErro) {
+            primeiroErro.focus();
+        }
+
+        return;
+    }
+
+    console.log("Todos os campos validados com sucesso!");
+});
